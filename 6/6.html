@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Quản lý Kho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="6.css" />
+    <style>
+      /* CSS riêng để fix chiều rộng cột tồn kho cho Page này */
+      .col-stock {
+        min-width: 180px; /* Đảm bảo thanh progress bar không bị bóp méo */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item active">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              placeholder="Tìm nguyên liệu (Thịt, Rau...)..."
+            />
+          </div>
+          <div class="user-info">
+            <div class="notify-icon">
+              <i class="fa-solid fa-bell" style="color: var(--danger)"></i>
+              <span class="badge">2</span>
+            </div>
+            <img
+              src="https://ui-avatars.com/api/?name=Kho+Manager&background=random"
+              alt="Kho"
+            />
+            <span>Thủ kho: <b>Bác Bảy</b></span>
+          </div>
+        </header>
+
+        <div class="inv-stats">
+          <div class="inv-card">
+            <div class="inv-content">
+              <h4>Tổng mặt hàng</h4>
+              <div class="num">124</div>
+            </div>
+            <div class="inv-icon bg-light-blue">
+              <i class="fa-solid fa-cube"></i>
+            </div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-content">
+              <h4 style="color: var(--danger)">Sắp hết hàng</h4>
+              <div class="num" style="color: var(--danger)">5</div>
+            </div>
+            <div class="inv-icon bg-light-red">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-content">
+              <h4>Giá trị kho</h4>
+              <div class="num">45.2M</div>
+            </div>
+            <div class="inv-icon bg-light-green">
+              <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-content">
+              <h4>Phiếu nhập (T11)</h4>
+              <div class="num">12</div>
+            </div>
+            <div class="inv-icon bg-light-orange">
+              <i class="fa-solid fa-file-invoice"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="management-toolbar">
+          <div class="toolbar-left">
+            <select class="filter-select">
+              <option>Tất cả kho</option>
+              <option>Kho lạnh</option>
+              <option>Kho khô</option>
+              <option>Kho bia/nước</option>
+            </select>
+            <button
+              class="btn btn-outline"
+              style="color: var(--danger); border-color: var(--danger)"
+            >
+              <i class="fa-solid fa-filter"></i> Hàng sắp hết (Low Stock)
+            </button>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button class="btn btn-outline">
+              <i class="fa-solid fa-file-export"></i> Xuất Excel
+            </button>
+            <button
+              class="btn btn-primary"
+              onclick="document.getElementById('importModal').classList.add('show')"
+            >
+              <i class="fa-solid fa-dolly"></i> Nhập hàng
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-wrapper">
+            <table class="data-table" aria-label="Danh sách tồn kho">
+              <thead>
+                <tr>
+                  <th width="10%">Mã NL</th>
+                  <th width="25%">Tên nguyên liệu</th>
+                  <th width="8%">Đơn vị</th>
+                  <th width="12%">Giá nhập</th>
+                  <th class="col-stock">Tồn kho</th>
+                  <th width="10%">Trạng thái</th>
+                  <th width="10%">Tác vụ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>#NL001</b></td>
+                  <td>Thịt Bò Thăn</td>
+                  <td>Kg</td>
+                  <td>250.000 đ</td>
+                  <td>
+                    <div class="stock-wrapper">
+                      <div class="stock-info">
+                        <span>15.5 Kg</span>
+                        <span style="color: var(--success)">80%</span>
+                      </div>
+                      <div class="progress-bar" aria-hidden="true">
+                        <div
+                          class="progress-fill high"
+                          style="width: 80%"
+                        ></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="status-badge bg-green">Đủ hàng</span></td>
+                  <td>
+                    <div
+                      class="action-btns"
+                      role="group"
+                      aria-label="Tác vụ hàng"
+                    >
+                      <button class="btn btn-outline" title="Lịch sử">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><b>#NL005</b></td>
+                  <td>Trứng Gà (Vỉ 10)</td>
+                  <td>Quả</td>
+                  <td>3.500 đ</td>
+                  <td>
+                    <div class="stock-wrapper">
+                      <div class="stock-info">
+                        <span style="color: var(--danger); font-weight: bold"
+                          >5 Quả</span
+                        >
+                        <span style="color: var(--danger)">10%</span>
+                      </div>
+                      <div class="progress-bar" aria-hidden="true">
+                        <div class="progress-fill low" style="width: 10%"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="status-badge bg-red">Sắp hết</span></td>
+                  <td>
+                    <div
+                      class="action-btns"
+                      role="group"
+                      aria-label="Tác vụ hàng"
+                    >
+                      <button
+                        class="btn"
+                        style="
+                          background: var(--primary-color);
+                          color: #fff;
+                          border: 0;
+                        "
+                        title="Nhập ngay"
+                      >
+                        <i class="fa-solid fa-cart-plus"></i>
+                      </button>
+                      <button class="btn btn-outline" title="Lịch sử">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><b>#NL012</b></td>
+                  <td>Bia Hà Nội (Lon)</td>
+                  <td>Lon</td>
+                  <td>11.000 đ</td>
+                  <td>
+                    <div class="stock-wrapper">
+                      <div class="stock-info">
+                        <span>120 Lon</span>
+                        <span style="color: #e67e22">45%</span>
+                      </div>
+                      <div class="progress-bar" aria-hidden="true">
+                        <div
+                          class="progress-fill medium"
+                          style="width: 45%"
+                        ></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="status-badge bg-yellow" style="color: #333"
+                      >Cần nhập</span
+                    >
+                  </td>
+                  <td>
+                    <div
+                      class="action-btns"
+                      role="group"
+                      aria-label="Tác vụ hàng"
+                    >
+                      <button class="btn btn-outline" title="Lịch sử">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><b>#NL008</b></td>
+                  <td>Gạo Tám Thơm</td>
+                  <td>Kg</td>
+                  <td>18.000 đ</td>
+                  <td>
+                    <div class="stock-wrapper">
+                      <div class="stock-info">
+                        <span>45 Kg</span>
+                        <span style="color: var(--success)">90%</span>
+                      </div>
+                      <div class="progress-bar" aria-hidden="true">
+                        <div
+                          class="progress-fill high"
+                          style="width: 90%"
+                        ></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="status-badge bg-green">Đủ hàng</span></td>
+                  <td>
+                    <div
+                      class="action-btns"
+                      role="group"
+                      aria-label="Tác vụ hàng"
+                    >
+                      <button class="btn btn-outline" title="Lịch sử">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><b>#NL022</b></td>
+                  <td>Cà Chua Đà Lạt</td>
+                  <td>Kg</td>
+                  <td>22.000 đ</td>
+                  <td>
+                    <div class="stock-wrapper">
+                      <div class="stock-info">
+                        <span>8 Kg</span>
+                        <span style="color: var(--success)">60%</span>
+                      </div>
+                      <div class="progress-bar" aria-hidden="true">
+                        <div
+                          class="progress-fill high"
+                          style="width: 60%"
+                        ></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="status-badge bg-green">Đủ hàng</span></td>
+                  <td>
+                    <div
+                      class="action-btns"
+                      role="group"
+                      aria-label="Tác vụ hàng"
+                    >
+                      <button class="btn btn-outline" title="Lịch sử">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pagination" role="navigation" aria-label="Phân trang">
+          <button class="page-btn" aria-label="Trang trước">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="page-btn active" aria-current="page">1</button>
+          <button class="page-btn" aria-label="Trang 2">2</button>
+          <button class="page-btn" aria-label="Trang 3">3</button>
+          <button class="page-btn" aria-label="Trang kế">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="importModal">
+      <div class="modal-box">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+          "
+        >
+          <h3>Tạo Phiếu Nhập Kho</h3>
+          <i
+            class="fa-solid fa-xmark"
+            style="cursor: pointer; font-size: 1.2rem"
+            onclick="document.getElementById('importModal').classList.remove('show')"
+          ></i>
+        </div>
+        <form>
+          <div class="form-group">
+            <label>Nhà cung cấp</label>
+            <select class="form-control">
+              <option>Công ty TP Sạch Việt Nam</option>
+              <option>Chợ Đầu Mối</option>
+              <option>Siêu thị Metro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Chọn nguyên liệu</label>
+            <select class="form-control">
+              <option>Thịt Bò Thăn</option>
+              <option>Trứng Gà</option>
+              <option>Bia Hà Nội</option>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label>Số lượng nhập</label>
+              <input type="number" class="form-control" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>Đơn giá nhập (VNĐ)</label>
+              <input type="number" class="form-control" value="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ghi chú</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="VD: Hàng tươi, date mới..."
+            />
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 10px;
+              margin-top: 20px;
+            "
+          >
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="document.getElementById('importModal').classList.remove('show')"
+            >
+              Hủy
+            </button>
+            <button type="button" class="btn btn-primary">
+              Lưu phiếu nhập
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

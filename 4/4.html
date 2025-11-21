@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Màn hình Bếp (KDS)</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="4.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item active">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-filter"></i>
+            <input type="text" placeholder="Lọc theo bàn hoặc món ăn..." />
+          </div>
+          <div class="user-info">
+            <div class="notify-icon">
+              <i class="fa-solid fa-bell" style="color: var(--danger)"></i>
+              <span class="badge">5</span>
+            </div>
+            <img
+              src="https://ui-avatars.com/api/?name=Chef+Master&background=random"
+              alt="Chef"
+            />
+            <span>Bếp trưởng: <b>Tuấn Anh</b></span>
+          </div>
+        </header>
+
+        <div class="kds-board">
+          <div class="kds-column col-pending">
+            <div class="column-header">
+              <h3>Chờ chế biến</h3>
+              <span class="count-badge">3</span>
+            </div>
+            <div class="ticket-list">
+              <div class="ticket-card status-pending">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn T1-05</span>
+                  <span class="timer late"
+                    ><i class="fa-regular fa-clock"></i> 15:20</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4>2x Bò Bít Tết (Medium Rare)</h4>
+                  <div class="ticket-note">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Khách dị
+                    ứng lạc
+                  </div>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-cook">Nấu Ngay</button>
+                </div>
+              </div>
+
+              <div class="ticket-card status-pending">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn T2-01</span>
+                  <span class="timer"
+                    ><i class="fa-regular fa-clock"></i> 02:15</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4>1x Lẩu Riêu Cua (Set Lớn)</h4>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-cook">Nấu Ngay</button>
+                </div>
+              </div>
+
+              <div class="ticket-card status-pending">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn T1-02</span>
+                  <span class="timer"
+                    ><i class="fa-regular fa-clock"></i> 00:45</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4>3x Trà Chanh Đào</h4>
+                  <div class="ticket-note">Ít đường</div>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-cook">Pha Chế</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kds-column col-cooking">
+            <div class="column-header">
+              <h3>Đang thực hiện</h3>
+              <span class="count-badge">2</span>
+            </div>
+            <div class="ticket-list">
+              <div class="ticket-card status-cooking">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn T1-02</span>
+                  <span class="timer"
+                    ><i class="fa-solid fa-fire-burner"></i> 05:30</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4>1x Phở Bò Tái Nạm</h4>
+                  <h4>1x Cơm Rang Dưa Bò</h4>
+                  <div class="ticket-note">Không hành lá</div>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-done">Hoàn thành</button>
+                </div>
+              </div>
+
+              <div class="ticket-card status-cooking">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn VIP-01</span>
+                  <span class="timer"
+                    ><i class="fa-solid fa-fire-burner"></i> 08:10</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4>1x Cá Hồi Áp Chảo</h4>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-done">Hoàn thành</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kds-column col-ready">
+            <div class="column-header">
+              <h3>Sẵn sàng phục vụ</h3>
+              <span class="count-badge">4</span>
+            </div>
+            <div class="ticket-list">
+              <div class="ticket-card status-ready">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn T1-04</span>
+                  <span class="timer" style="color: var(--success)"
+                    ><i class="fa-solid fa-check"></i> Xong</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4 style="text-decoration: line-through; color: #888">
+                    2x Cafe Sữa Đá
+                  </h4>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-serve">Đã phục vụ</button>
+                </div>
+              </div>
+
+              <div class="ticket-card status-ready">
+                <div class="ticket-header">
+                  <span class="table-name">Bàn T1-05</span>
+                  <span class="timer" style="color: var(--success)"
+                    ><i class="fa-solid fa-check"></i> Xong</span
+                  >
+                </div>
+                <div class="ticket-body">
+                  <h4 style="text-decoration: line-through; color: #888">
+                    1x Salad Nga
+                  </h4>
+                </div>
+                <div class="ticket-footer">
+                  <button class="btn-action-kds btn-serve">Đã phục vụ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | POS Gọi món</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="3.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item active">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Tìm món ăn (VD: Phở)..." />
+          </div>
+          <div class="user-info">
+            <button class="btn btn-outline">
+              <i class="fa-solid fa-rotate"></i> Đồng bộ
+            </button>
+            <span>Xin chào, <b>NV Phục vụ</b></span>
+          </div>
+        </header>
+
+        <div class="pos-page">
+          <div class="pos-layout">
+            <section class="menu-section">
+              <div class="category-tabs">
+                <button class="cat-btn active">
+                  <i class="fa-solid fa-utensils"></i> Tất cả
+                </button>
+                <button class="cat-btn">
+                  <i class="fa-solid fa-bowl-food"></i> Món chính
+                </button>
+                <button class="cat-btn">
+                  <i class="fa-solid fa-burger"></i> Khai vị
+                </button>
+                <button class="cat-btn">
+                  <i class="fa-solid fa-wine-glass"></i> Đồ uống
+                </button>
+                <button class="cat-btn">
+                  <i class="fa-solid fa-ice-cream"></i> Tráng miệng
+                </button>
+              </div>
+
+              <div class="menu-grid">
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://monngonmoingay.com/wp-content/uploads/2024/06/pho-tai-lan.jpg"
+                      class="product-img"
+                      alt="Phở"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Món nước</div>
+                    <div class="product-name">Phở Bò Tái Nạm</div>
+                    <div class="product-desc">
+                      Nạm bò mềm, gầu giòn, nước dùng xương hầm 24h đậm đà hương
+                      vị truyền thống.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">55.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://cdn.tgdd.vn/2020/11/CookProduct/thumbcn-1200x676-17.jpg"
+                      class="product-img"
+                      alt="Cơm"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Cơm</div>
+                    <div class="product-name">Cơm Rang Dưa Bò</div>
+                    <div class="product-desc">
+                      Cơm rang vàng giòn, dưa chua xào bò thăn mềm, rắc thêm
+                      hành phi thơm nức.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">60.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://cdn.tgdd.vn/Files/2020/02/11/1235793/chi-dung-chia-se-cach-lam-mon-nem-ran-dung-kieu-mien-bac-202203011207287143.jpg"
+                      class="product-img"
+                      alt="Nem"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Khai vị</div>
+                    <div class="product-name">Nem Rán Hà Nội</div>
+                    <div class="product-desc">
+                      Nhân thịt băm, mộc nhĩ, miến, trứng. Vỏ giòn rụm ăn kèm
+                      nước chấm chua ngọt.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">45.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://f5cafe.com/wp-content/uploads/2020/06/ca_phe_sua_da.jpg"
+                      class="product-img"
+                      alt="Cafe"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Đồ uống</div>
+                    <div class="product-name">Cafe Sữa Đá</div>
+                    <div class="product-desc">
+                      Cafe Robusta đậm đặc pha phin truyền thống kết hợp sữa đặc
+                      Ngôi Sao.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">25.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://90sstore.vn/wp-content/uploads/2022/09/cong-dung-cua-tra-chanh.jpg"
+                      class="product-img"
+                      alt="Tra"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Đồ uống</div>
+                    <div class="product-name">Trà Chanh Đào</div>
+                    <div class="product-desc">
+                      Trà xanh nhài kết hợp chanh đào ngâm mật ong, giải nhiệt
+                      mùa hè.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">20.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://cdn.tgdd.vn/Files/2021/09/03/1379936/cach-lam-lau-rieu-cua-suon-sun-thom-ngon-hap-dan-cho-ngay-cuoi-tuan-202201100004478124.jpeg"
+                      class="product-img"
+                      alt="Lẩu"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Lẩu & Nướng</div>
+                    <div class="product-name">Lẩu Riêu Cua (S)</div>
+                    <div class="product-desc">
+                      Nồi lẩu riêu cua đồng, bắp bò, sườn sụn. Phù hợp cho nhóm
+                      2-3 người.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">350.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://cdn.tgdd.vn/Files/2022/01/24/1412588/salad-la-gi-15-mon-salad-dinh-duong-cho-bua-com-gia-dinh-202201241950443123.jpg"
+                      class="product-img"
+                      alt="Salad"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Khai vị</div>
+                    <div class="product-name">Salad Rau Trộn</div>
+                    <div class="product-desc">
+                      Xà lách, cà chua bi, dưa chuột trộn sốt mayonnaise mè
+                      rang.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">40.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-card">
+                  <div class="card-thumb">
+                    <img
+                      src="https://cdn.tgdd.vn/Files/2017/03/22/963765/cach-lam-ga-ran-thom-ngon-8_760x450.jpg"
+                      class="product-img"
+                      alt="Gà"
+                    />
+                  </div>
+                  <div class="card-content">
+                    <div class="product-cat">Món chính</div>
+                    <div class="product-name">Gà Rán Giòn</div>
+                    <div class="product-desc">
+                      Đùi gà tẩm bột chiên giòn tan, thịt bên trong mềm mọng
+                      nước.
+                    </div>
+                    <div class="card-footer">
+                      <div class="product-price">75.000 đ</div>
+                      <button class="btn-add-cart">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="order-sidebar">
+              <div class="order-header">
+                <div class="order-info">
+                  <span><i class="fa-solid fa-chair"></i> Bàn T1-02</span>
+                  <span class="text-light" style="font-size: 0.9rem"
+                    ><i class="fa-solid fa-user"></i> 4 khách</span
+                  >
+                </div>
+                <div style="margin-top: 5px; font-size: 0.8rem; color: #888">
+                  #ORD-241120-001
+                </div>
+              </div>
+
+              <div class="order-items-list">
+                <div
+                  class="order-item"
+                  data-name="Phở Bò Tái Nạm"
+                  data-unit="55000"
+                >
+                  <div class="item-detail">
+                    <h4>Phở Bò Tái Nạm</h4>
+                    <div class="item-qty-control">
+                      <button class="qty-btn qty-decr">-</button>
+                      <span class="item-qty">2</span>
+                      <button class="qty-btn qty-incr">+</button>
+                    </div>
+                    <div class="item-note">Note: Không hành</div>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      align-items: flex-end;
+                    "
+                  >
+                    <span class="item-price">110.000 đ</span>
+                    <i class="fa-solid fa-trash delete-btn"></i>
+                  </div>
+                </div>
+
+                <div
+                  class="order-item"
+                  data-name="Cafe Sữa Đá"
+                  data-unit="25000"
+                >
+                  <div class="item-detail">
+                    <h4>Cafe Sữa Đá</h4>
+                    <div class="item-qty-control">
+                      <button class="qty-btn qty-decr">-</button>
+                      <span class="item-qty">1</span>
+                      <button class="qty-btn qty-incr">+</button>
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      align-items: flex-end;
+                    "
+                  >
+                    <span class="item-price">25.000 đ</span>
+                    <i class="fa-solid fa-trash delete-btn"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="order-footer">
+                <div class="bill-row">
+                  <span>Tạm tính</span>
+                  <span id="subtotal-value">135.000 đ</span>
+                </div>
+                <div class="bill-row">
+                  <span>Thuế (8%)</span>
+                  <span id="tax-value">10.800 đ</span>
+                </div>
+                <div class="bill-row bill-total">
+                  <span>Tổng cộng</span>
+                  <span id="total-value" style="color: var(--primary-color)"
+                    >145.800 đ</span
+                  >
+                </div>
+
+                <div class="action-buttons">
+                  <button class="btn btn-danger btn-large">
+                    <i class="fa-solid fa-xmark"></i> Hủy
+                  </button>
+                  <button class="btn btn-primary btn-large">
+                    <i class="fa-solid fa-bell-concierge"></i> Gửi Bếp
+                  </button>
+                </div>
+                <div style="margin-top: 10px">
+                  <button
+                    class="btn btn-outline btn-large"
+                    style="
+                      width: 100%;
+                      border-color: var(--success);
+                      color: var(--success);
+                    "
+                  >
+                    <i class="fa-solid fa-money-bill-wave"></i> Thanh toán ngay
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        // Helpers
+        const parsePrice = (s) => {
+          if (!s) return 0;
+          // Remove non-digits
+          const digits = s.replace(/[^0-9]/g, "");
+          return digits ? parseInt(digits, 10) : 0;
+        };
+        const formatPrice = (n) => {
+          if (isNaN(n)) return "0 đ";
+          return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " đ";
+        };
+
+        const orderList = document.querySelector(".order-items-list");
+        const subtotalEl = document.getElementById("subtotal-value");
+        const taxEl = document.getElementById("tax-value");
+        const totalEl = document.getElementById("total-value");
+
+        const recalcTotals = () => {
+          let subtotal = 0;
+          orderList.querySelectorAll(".order-item").forEach((item) => {
+            const unit =
+              parsePrice(item.dataset.unit || item.getAttribute("data-unit")) ||
+              0;
+            const qty =
+              parseInt(item.querySelector(".item-qty").textContent, 10) || 0;
+            subtotal += unit * qty;
+            // Update line total text just in case
+            const priceDisplay = item.querySelector(".item-price");
+            if (priceDisplay)
+              priceDisplay.textContent = formatPrice(unit * qty);
+          });
+          const tax = Math.round(subtotal * 0.08);
+          const total = subtotal + tax;
+          if (subtotalEl) subtotalEl.textContent = formatPrice(subtotal);
+          if (taxEl) taxEl.textContent = formatPrice(tax);
+          if (totalEl) totalEl.textContent = formatPrice(total);
+        };
+
+        const bindItemControls = (orderItem) => {
+          const minus = orderItem.querySelector(".qty-decr");
+          const plus = orderItem.querySelector(".qty-incr");
+          const qtySpan = orderItem.querySelector(".item-qty");
+          const del = orderItem.querySelector(".delete-btn");
+
+          minus &&
+            minus.addEventListener("click", () => {
+              let q = parseInt(qtySpan.textContent, 10) || 0;
+              if (q > 1) {
+                qtySpan.textContent = q - 1;
+              } else {
+                orderItem.remove();
+              }
+              recalcTotals();
+            });
+          plus &&
+            plus.addEventListener("click", () => {
+              let q = parseInt(qtySpan.textContent, 10) || 0;
+              qtySpan.textContent = q + 1;
+              recalcTotals();
+            });
+          del &&
+            del.addEventListener("click", () => {
+              orderItem.remove();
+              recalcTotals();
+            });
+        };
+
+        // Add click handlers to product cards
+        document.querySelectorAll(".product-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            // Avoid clicks on internal buttons that we don't control yet
+            // But in this design, clicking anywhere on card (including button) adds item
+
+            const nameEl = card.querySelector(".product-name");
+            const priceEl = card.querySelector(".product-price");
+            const name = nameEl ? nameEl.textContent.trim() : "Món mới";
+            const unit = priceEl ? parsePrice(priceEl.textContent) : 0;
+
+            // Check if exists
+            let existing = Array.from(
+              orderList.querySelectorAll(".order-item")
+            ).find((it) => it.dataset.name === name);
+
+            if (existing) {
+              const qtySpan = existing.querySelector(".item-qty");
+              qtySpan.textContent =
+                (parseInt(qtySpan.textContent, 10) || 0) + 1;
+
+              // Animation feedback could go here
+              recalcTotals();
+              return;
+            }
+
+            // Build order item
+            const item = document.createElement("div");
+            item.className = "order-item";
+            item.dataset.name = name;
+            item.dataset.unit = unit;
+            item.innerHTML = `
+              <div class="item-detail">
+                <h4>${name}</h4>
+                <div class="item-qty-control">
+                  <button class="qty-btn qty-decr">-</button>
+                  <span class="item-qty">1</span>
+                  <button class="qty-btn qty-incr">+</button>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end;">
+                <span class="item-price">${formatPrice(unit)}</span>
+                <i class="fa-solid fa-trash delete-btn" style="cursor:pointer;margin-top:6px"></i>
+              </div>
+            `;
+            orderList.appendChild(item);
+            bindItemControls(item);
+            recalcTotals();
+
+            // Scroll to bottom of list
+            orderList.scrollTop = orderList.scrollHeight;
+          });
+        });
+
+        // Bind existing items on load
+        orderList
+          .querySelectorAll(".order-item")
+          .forEach((it) => bindItemControls(it));
+        recalcTotals();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Báo cáo & Thống kê</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="8.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item active">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Tìm kiếm báo cáo..." />
+          </div>
+          <div class="user-info">
+            <div class="notify-icon">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <img
+              src="https://ui-avatars.com/api/?name=Manager&background=random"
+              alt="Admin"
+            />
+            <span>Quản lý: <b>Minh Hoàng</b></span>
+          </div>
+        </header>
+
+        <div class="report-toolbar">
+          <div
+            class="toolbar-left"
+            style="display: flex; align-items: center; gap: 15px"
+          >
+            <h3 style="color: var(--text-color)">Thống kê doanh thu</h3>
+            <div class="date-range">
+              <input type="date" class="date-input" value="2023-11-01" />
+              <span>đến</span>
+              <input type="date" class="date-input" value="2023-11-30" />
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button class="btn btn-outline">
+              <i class="fa-solid fa-print"></i> In báo cáo
+            </button>
+            <button class="btn btn-primary">
+              <i class="fa-solid fa-file-excel"></i> Xuất Excel
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-title">Tổng doanh thu (Tháng 11)</div>
+            <div class="kpi-value">245.500.000 đ</div>
+            <div class="kpi-sub success">
+              <i class="fa-solid fa-arrow-trend-up"></i> +12.5% so với T10
+            </div>
+          </div>
+
+          <div class="kpi-card success">
+            <div class="kpi-title">Tổng đơn hàng</div>
+            <div class="kpi-value">1,240</div>
+            <div class="kpi-sub success">
+              <i class="fa-solid fa-arrow-trend-up"></i> +5.2% so với T10
+            </div>
+          </div>
+
+          <div class="kpi-card warning">
+            <div class="kpi-title">Giá trị TB / Đơn</div>
+            <div class="kpi-value">198.000 đ</div>
+            <div class="kpi-sub warning">
+              <i class="fa-solid fa-minus"></i> 0% (Giữ nguyên)
+            </div>
+          </div>
+
+          <div class="kpi-card danger">
+            <div class="kpi-title">Đơn hủy / Trả món</div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-sub danger">
+              <i class="fa-solid fa-arrow-trend-down"></i> -2 đơn so với T10
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-box">
+            <div class="chart-header">
+              <h4>Biểu đồ Doanh thu (7 ngày qua)</h4>
+              <select class="filter-select" style="padding: 5px">
+                <option>Doanh thu thuần</option>
+                <option>Lợi nhuận</option>
+              </select>
+            </div>
+            <div class="css-bar-chart">
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 40%"
+                  data-value="8.5tr"
+                ></div>
+                <div class="bar-label">T2</div>
+              </div>
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 55%"
+                  data-value="10.2tr"
+                ></div>
+                <div class="bar-label">T3</div>
+              </div>
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 45%"
+                  data-value="9.1tr"
+                ></div>
+                <div class="bar-label">T4</div>
+              </div>
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 70%"
+                  data-value="15.5tr"
+                ></div>
+                <div class="bar-label">T5</div>
+              </div>
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 60%"
+                  data-value="12.0tr"
+                ></div>
+                <div class="bar-label">T6</div>
+              </div>
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 90%"
+                  data-value="22.5tr"
+                ></div>
+                <div class="bar-label">T7</div>
+              </div>
+              <div class="bar-wrapper">
+                <div
+                  class="bar-fill"
+                  style="height: 85%"
+                  data-value="20.1tr"
+                ></div>
+                <div class="bar-label">CN</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-header">
+              <h4>Tỷ trọng Danh mục</h4>
+            </div>
+            <div class="pie-chart-wrapper">
+              <div class="css-pie"></div>
+              <div class="pie-legend">
+                <div class="legend-item">
+                  <span
+                    class="dot"
+                    style="background: var(--primary-color)"
+                  ></span>
+                  Món chính (45%)
+                </div>
+                <div class="legend-item">
+                  <span class="dot" style="background: var(--warning)"></span>
+                  Đồ uống (25%)
+                </div>
+                <div class="legend-item">
+                  <span class="dot" style="background: var(--success)"></span>
+                  Khai vị (20%)
+                </div>
+                <div class="legend-item">
+                  <span class="dot" style="background: var(--danger)"></span>
+                  Khác (10%)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box" style="min-height: auto">
+          <div class="chart-header">
+            <h4>Top 5 Món Bán Chạy Nhất</h4>
+            <a href="#" style="color: var(--primary-color); font-size: 0.9rem"
+              >Xem tất cả</a
+            >
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tên món</th>
+                <th>Số lượng bán</th>
+                <th>Doanh thu</th>
+                <th>Tăng trưởng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://pho10lyquocsu.com.vn/upload/product/anh-chup-man-hinh-2023-07-11-luc-125205-7683.png"
+                      class="dish-thumb"
+                      style="width: 40px; height: 40px"
+                      alt="Img"
+                    />
+                    <b>Phở Bò Tái Nạm</b>
+                  </div>
+                </td>
+                <td>1,205</td>
+                <td>66.275.000 đ</td>
+                <td style="color: var(--success)">
+                  <i class="fa-solid fa-arrow-up"></i> 15%
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://cdn.tgdd.vn/Files/2021/09/03/1379936/cach-lam-lau-rieu-cua-suon-sun-thom-ngon-hap-dan-cho-ngay-cuoi-tuan-202201100004478124.jpeg"
+                      class="dish-thumb"
+                      style="width: 40px; height: 40px"
+                      alt="Img"
+                    />
+                    <b>Lẩu Riêu Cua (Set)</b>
+                  </div>
+                </td>
+                <td>540</td>
+                <td>189.000.000 đ</td>
+                <td style="color: var(--success)">
+                  <i class="fa-solid fa-arrow-up"></i> 8%
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://f5cafe.com/wp-content/uploads/2020/06/ca_phe_sua_da.jpg"
+                      class="dish-thumb"
+                      style="width: 40px; height: 40px"
+                      alt="Img"
+                    />
+                    <b>Cafe Sữa Đá</b>
+                  </div>
+                </td>
+                <td>2,100</td>
+                <td>52.500.000 đ</td>
+                <td style="color: var(--danger)">
+                  <i class="fa-solid fa-arrow-down"></i> 2%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

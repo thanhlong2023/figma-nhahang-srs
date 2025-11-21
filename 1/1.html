@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Dashboard Tổng quan</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="1.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item active">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Tìm kiếm chức năng..." />
+          </div>
+          <div class="user-info">
+            <div class="notify-icon">
+              <i class="fa-solid fa-bell"></i>
+              <span class="badge">3</span>
+            </div>
+            <img
+              src="https://ui-avatars.com/api/?name=Admin+User&background=random"
+              alt="Admin"
+            />
+            <span>Xin chào, <b>Quản lý</b></span>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-icon income">
+              <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <div class="stat-info">
+              <h3>Doanh thu hôm nay</h3>
+              <p class="number">12,500,000 đ</p>
+              <span class="trend up"
+                ><i class="fa-solid fa-arrow-trend-up"></i> +15%</span
+              >
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon orders">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="stat-info">
+              <h3>Đơn hàng</h3>
+              <p class="number">85</p>
+              <span class="trend up"
+                ><i class="fa-solid fa-arrow-trend-up"></i> +5%</span
+              >
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon customers">
+              <i class="fa-solid fa-user-group"></i>
+            </div>
+            <div class="stat-info">
+              <h3>Khách hàng</h3>
+              <p class="number">320</p>
+              <span class="trend down"
+                ><i class="fa-solid fa-arrow-trend-down"></i> -2%</span
+              >
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon tables">
+              <i class="fa-solid fa-chair"></i>
+            </div>
+            <div class="stat-info">
+              <h3>Bàn đang trống</h3>
+              <p class="number">12/20</p>
+              <span class="status-text">Đang phục vụ: 8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-widgets">
+          <div class="card widget chart-widget">
+            <div class="card-header">
+              <h3>
+                <i class="fa-solid fa-chart-area"></i> Biểu đồ doanh thu (Tuần
+                này)
+              </h3>
+              <select class="filter-select">
+                <option>Tuần này</option>
+                <option>Tháng này</option>
+              </select>
+            </div>
+            <div class="chart-placeholder">
+              <div class="bar" style="height: 40%" title="T2"></div>
+              <div class="bar" style="height: 60%" title="T3"></div>
+              <div class="bar" style="height: 50%" title="T4"></div>
+              <div class="bar" style="height: 80%" title="T5"></div>
+              <div class="bar" style="height: 70%" title="T6"></div>
+              <div class="bar" style="height: 90%" title="T7"></div>
+              <div class="bar" style="height: 100%" title="CN"></div>
+            </div>
+          </div>
+
+          <div class="card widget activity-widget">
+            <div class="card-header">
+              <h3>
+                <i class="fa-solid fa-clock-rotate-left"></i> Hoạt động gần đây
+              </h3>
+              <a href="#" class="view-all">Xem tất cả</a>
+            </div>
+            <ul class="activity-list">
+              <li>
+                <div class="act-icon bg-blue">
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="act-details">
+                  <p><b>Bàn T1-02</b> vừa gọi thêm món</p>
+                  <small>2 phút trước</small>
+                </div>
+              </li>
+              <li>
+                <div class="act-icon bg-green">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="act-details">
+                  <p><b>Bàn T2-05</b> đã thanh toán (520k)</p>
+                  <small>15 phút trước</small>
+                </div>
+              </li>
+              <li>
+                <div class="act-icon bg-red">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="act-details">
+                  <p>Cảnh báo: <b>Thịt bò</b> sắp hết hàng</p>
+                  <small>30 phút trước</small>
+                </div>
+              </li>
+              <li>
+                <div class="act-icon bg-yellow">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="act-details">
+                  <p>Có đơn đặt bàn mới: <b>Nguyễn Văn A</b></p>
+                  <small>1 giờ trước</small>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

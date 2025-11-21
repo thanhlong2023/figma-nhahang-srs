@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Quản lý Nhân viên</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="7.css" />
+    <style>
+      /* CSS Riêng cho Badge Vai trò */
+      .role-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: inline-block;
+        letter-spacing: 0.5px;
+      }
+      .role-manager {
+        background: #ede7f6;
+        color: #673ab7;
+        border: 1px solid #d1c4e9;
+      }
+      .role-waiter {
+        background: #e3f2fd;
+        color: #2196f3;
+        border: 1px solid #bbdefb;
+      }
+      .role-chef {
+        background: #fff3e0;
+        color: #ff9800;
+        border: 1px solid #ffe0b2;
+      }
+      .role-cashier {
+        background: #e0f2f1;
+        color: #009688;
+        border: 1px solid #b2dfdb;
+      }
+
+      /* Style thông tin liên hệ nhỏ gọn */
+      .staff-contact div {
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item active">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Tìm nhân viên (Tên, Mã, SĐT)..." />
+          </div>
+          <div class="user-info">
+            <div class="notify-icon">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <img
+              src="https://ui-avatars.com/api/?name=Manager&background=random"
+              alt="Admin"
+            />
+            <span>Quản lý: <b>Minh Hoàng</b></span>
+          </div>
+        </header>
+
+        <div class="management-toolbar">
+          <div class="toolbar-left">
+            <select class="filter-select">
+              <option>Tất cả bộ phận</option>
+              <option>Phục vụ (Waiters)</option>
+              <option>Bếp (Kitchen)</option>
+              <option>Thu ngân (Cashier)</option>
+            </select>
+            <select class="filter-select">
+              <option>Trạng thái làm việc</option>
+              <option>Đang vào ca</option>
+              <option>Đã tan ca</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i> Thêm nhân viên
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th width="20%">Nhân viên</th>
+                <th width="12%">Vai trò</th>
+                <th width="20%">Thông tin liên hệ</th>
+                <th width="15%">Ca làm việc</th>
+                <th width="18%">Hiệu suất (Tháng 11)</th>
+                <th width="8%">Trạng thái</th>
+                <th width="7%">Tác vụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://ui-avatars.com/api/?name=Tran+Van+A&background=2196f3&color=fff"
+                      class="dish-thumb"
+                      style="border-radius: 50%"
+                      alt="Ava"
+                    />
+                    <div class="dish-text">
+                      <h4>Trần Văn An</h4>
+                      <span>#NV001</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge role-waiter">Phục vụ</span></td>
+                <td class="staff-contact">
+                  <div><i class="fa-solid fa-phone"></i> 0987.654.321</div>
+                  <div>
+                    <i class="fa-solid fa-envelope"></i> an.tv@ptit.edu.vn
+                  </div>
+                </td>
+                <td>
+                  <b>Sáng</b> (6:00 - 14:00)<br />
+                  <span
+                    class="status-badge bg-green"
+                    style="
+                      font-size: 0.7rem;
+                      margin-top: 5px;
+                      display: inline-block;
+                    "
+                    >Đang làm việc</span
+                  >
+                </td>
+                <td>
+                  <div style="font-size: 0.9rem; line-height: 1.6">
+                    <i
+                      class="fa-solid fa-receipt"
+                      style="color: var(--primary-color)"
+                    ></i>
+                    120 Đơn<br />
+                    <i class="fa-solid fa-star" style="color: gold"></i>
+                    <b>4.8/5</b>
+                  </div>
+                </td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 6px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://ui-avatars.com/api/?name=Nguyen+Thi+B&background=ff9800&color=fff"
+                      class="dish-thumb"
+                      style="border-radius: 50%"
+                      alt="Ava"
+                    />
+                    <div class="dish-text">
+                      <h4>Nguyễn Thị Bình</h4>
+                      <span>#BP002</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge role-chef">Bếp chính</span></td>
+                <td class="staff-contact">
+                  <div><i class="fa-solid fa-phone"></i> 0912.345.678</div>
+                  <div>
+                    <i class="fa-solid fa-envelope"></i> binh.nt@ptit.edu.vn
+                  </div>
+                </td>
+                <td>
+                  <b>Chiều</b> (14:00 - 22:00)<br />
+                  <span style="color: #999; font-size: 0.8rem"
+                    >Chưa vào ca</span
+                  >
+                </td>
+                <td>
+                  <div style="font-size: 0.9rem; line-height: 1.6">
+                    <i
+                      class="fa-solid fa-fire-burner"
+                      style="color: var(--warning)"
+                    ></i>
+                    450 Món<br />
+                    <i
+                      class="fa-solid fa-triangle-exclamation"
+                      style="color: var(--danger)"
+                    ></i>
+                    2 Lỗi (Trả lại)
+                  </div>
+                </td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 6px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://ui-avatars.com/api/?name=Le+Van+C&background=673ab7&color=fff"
+                      class="dish-thumb"
+                      style="border-radius: 50%"
+                      alt="Ava"
+                    />
+                    <div class="dish-text">
+                      <h4>Lê Văn Cường</h4>
+                      <span>#QL001</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge role-manager">Quản lý</span></td>
+                <td class="staff-contact">
+                  <div><i class="fa-solid fa-phone"></i> 0999.888.777</div>
+                  <div>
+                    <i class="fa-solid fa-envelope"></i> cuong.lv@ptit.edu.vn
+                  </div>
+                </td>
+                <td>
+                  <b>Full-time</b><br />
+                  <span
+                    class="status-badge bg-green"
+                    style="
+                      font-size: 0.7rem;
+                      margin-top: 5px;
+                      display: inline-block;
+                    "
+                    >Online</span
+                  >
+                </td>
+                <td><i class="fa-solid fa-chart-line"></i> KPI: 105%</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 6px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://ui-avatars.com/api/?name=Pham+Thu+D&background=009688&color=fff"
+                      class="dish-thumb"
+                      style="border-radius: 50%"
+                      alt="Ava"
+                    />
+                    <div class="dish-text">
+                      <h4>Phạm Thu Dung</h4>
+                      <span>#TN003</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-badge role-cashier">Thu ngân</span></td>
+                <td class="staff-contact">
+                  <div><i class="fa-solid fa-phone"></i> 0901.234.567</div>
+                  <div>
+                    <i class="fa-solid fa-envelope"></i> dung.pt@ptit.edu.vn
+                  </div>
+                </td>
+                <td>
+                  <b>Sáng</b> (6:00 - 14:00)<br />
+                  <span
+                    class="status-badge bg-green"
+                    style="
+                      font-size: 0.7rem;
+                      margin-top: 5px;
+                      display: inline-block;
+                    "
+                    >Đang làm việc</span
+                  >
+                </td>
+                <td>
+                  <div style="font-size: 0.9rem; line-height: 1.6">
+                    <i
+                      class="fa-solid fa-receipt"
+                      style="color: var(--info)"
+                    ></i>
+                    85 Bill<br />
+                    <span style="color: var(--success)"
+                      ><i class="fa-solid fa-check-circle"></i> Chính xác
+                      100%</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 6px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pagination">
+            <button class="page-btn">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

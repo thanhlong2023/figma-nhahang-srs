@@ -1,0 +1,152 @@
+.management-toolbar {
+  display: flex;
+  justify-content: space-between;
+  /* padding: 20px;
+  background: white;
+  border-radius: 15px; */
+  margin-bottom: 20px;
+}
+
+/* Table container: white card with subtle shadow */
+.table-container {
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.data-table thead th {
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 700;
+  color: #495057;
+  border-bottom: 1px solid #eef0f2;
+  background: transparent;
+}
+
+.data-table tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f5f6f7;
+}
+
+.data-table tbody tr:hover {
+  background: #fbfbfd;
+}
+
+/* Dish / staff cell compact layout */
+.dish-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dish-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.dish-text h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.dish-text span {
+  display: block;
+  color: #80858a;
+  font-size: 0.85rem;
+}
+
+/* Badges and status */
+.status-badge,
+.role-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.bg-green {
+  background: #eafaf1;
+  color: #10784b;
+}
+
+.bg-red {
+  background: #fff5f5;
+  color: #c33;
+}
+
+/* Simple switch styling already included globally; keep table actions compact */
+.data-table .btn-outline {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 0 4px;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #eef0f2;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+
+.page-btn:hover {
+  background: #f6f8fa;
+}
+
+.page-btn.active {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+/* Responsive: allow horizontal scroll on small screens and reduce padding */
+@media (max-width: 880px) {
+  .data-table thead th,
+  .data-table tbody td {
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .table-container {
+    padding: 10px;
+    overflow-x: auto;
+  }
+  .data-table thead th:nth-child(6),
+  .data-table thead th:nth-child(5) {
+    display: none;
+  }
+  .data-table tbody td:nth-child(6),
+  .data-table tbody td:nth-child(5) {
+    display: none;
+  }
+  .pagination {
+    justify-content: center;
+  }
+}

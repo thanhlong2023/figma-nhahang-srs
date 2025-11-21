@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Quản lý Bàn ăn</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="2.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item active">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="table-header">
+          <div class="area-filter">
+            <button class="filter-btn active">Tất cả</button>
+            <button class="filter-btn">Tầng 1 (Sảnh)</button>
+            <button class="filter-btn">Tầng 2 (VIP)</button>
+            <button class="filter-btn">Sân thượng</button>
+          </div>
+
+          <div class="table-legend">
+            <div class="legend-item">
+              <span class="dot available"></span> Trống (10)
+            </div>
+            <div class="legend-item">
+              <span class="dot occupied"></span> Có khách (5)
+            </div>
+            <div class="legend-item">
+              <span class="dot reserved"></span> Đặt trước (2)
+            </div>
+            <button class="btn-primary">
+              <i class="fa-solid fa-plus"></i> Thêm bàn
+            </button>
+          </div>
+        </header>
+
+        <div class="table-grid">
+          <div class="card table-card available">
+            <div class="card-top">
+              <span class="table-id">T1-01</span>
+              <span class="badge-status bg-green">Trống</span>
+            </div>
+            <div class="table-icon">
+              <i class="fa-solid fa-chair"></i>
+            </div>
+            <div class="table-info">
+              <p><i class="fa-solid fa-users"></i> 4 Ghế</p>
+              <p class="text-muted">Khu vực: Tầng 1</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action confirm">Xếp bàn</button>
+            </div>
+          </div>
+
+          <div class="card table-card occupied">
+            <div class="card-top">
+              <span class="table-id">T1-02</span>
+              <span class="badge-status bg-red">Có khách</span>
+            </div>
+            <div class="table-icon">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="table-info">
+              <p><b>KH: A. Hùng</b></p>
+              <p class="time-counter">
+                <i class="fa-regular fa-clock"></i> 00:45:12
+              </p>
+              <p class="text-price">Total: 520.000đ</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action outline">Gọi món</button>
+              <button class="btn-action confirm">Thanh toán</button>
+            </div>
+          </div>
+
+          <div class="card table-card reserved">
+            <div class="card-top">
+              <span class="table-id">T1-03</span>
+              <span class="badge-status bg-yellow">Đặt trước</span>
+            </div>
+            <div class="table-info mt-2">
+              <p><b>KH: C. Lan (098...)</b></p>
+              <p><i class="fa-regular fa-calendar"></i> 19:00 Hôm nay</p>
+              <p><i class="fa-solid fa-users"></i> 6 Khách</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action confirm">Nhận bàn</button>
+              <button class="btn-action cancel">Hủy</button>
+            </div>
+          </div>
+
+          <div class="card table-card available">
+            <div class="card-top">
+              <span class="table-id">T1-04</span>
+              <span class="badge-status bg-green">Trống</span>
+            </div>
+            <div class="table-icon">
+              <i class="fa-solid fa-chair"></i>
+            </div>
+            <div class="table-info">
+              <p><i class="fa-solid fa-users"></i> 2 Ghế</p>
+              <p class="text-muted">Khu vực: Tầng 1</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action confirm">Xếp bàn</button>
+            </div>
+          </div>
+
+          <div class="card table-card occupied">
+            <div class="card-top">
+              <span class="table-id">T1-05</span>
+              <span class="badge-status bg-red">Có khách</span>
+            </div>
+            <div class="table-icon">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="table-info">
+              <p><b>KH: Nhóm cty</b></p>
+              <p class="time-counter">
+                <i class="fa-regular fa-clock"></i> 01:20:05
+              </p>
+              <p class="text-price">Total: 1.250.000đ</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action outline">Gọi món</button>
+              <button class="btn-action confirm">Thanh toán</button>
+            </div>
+          </div>
+          <div class="card table-card available">
+            <div class="card-top">
+              <span class="table-id">T2-01</span>
+              <span class="badge-status bg-green">Trống</span>
+            </div>
+            <div class="table-icon">
+              <i class="fa-solid fa-couch"></i>
+            </div>
+            <div class="table-info">
+              <p><i class="fa-solid fa-users"></i> 10 Ghế (VIP)</p>
+              <p class="text-muted">Khu vực: Tầng 2</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action confirm">Xếp bàn</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

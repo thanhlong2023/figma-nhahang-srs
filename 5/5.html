@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTIT-RMS | Quản lý Thực đơn</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="5.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h2>PTIT RMS</h2>
+        </div>
+        <nav class="menu">
+          <a href="../1/1.html" class="menu-item">
+            <i class="fa-solid fa-house"></i> Dashboard
+          </a>
+          <a href="../2/2.html" class="menu-item">
+            <i class="fa-solid fa-map-location-dot"></i> Sơ đồ bàn
+          </a>
+          <a href="../5/5.html" class="menu-item active">
+            <i class="fa-solid fa-book-open"></i> Thực đơn
+          </a>
+          <a href="../3/3.html" class="menu-item">
+            <i class="fa-solid fa-cash-register"></i> Gọi món (POS)
+          </a>
+          <a href="../4/4.html" class="menu-item">
+            <i class="fa-solid fa-fire-burner"></i> Bếp (KDS)
+          </a>
+          <a href="../6/6.html" class="menu-item">
+            <i class="fa-solid fa-boxes-stacked"></i> Kho hàng
+          </a>
+          <a href="../7/7.html" class="menu-item">
+            <i class="fa-solid fa-users"></i> Nhân viên
+          </a>
+          <a href="../8/8.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> Báo cáo
+          </a>
+        </nav>
+        <div class="logout">
+          <a href="#"
+            ><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Tìm tên món hoặc mã món..." />
+          </div>
+          <div class="user-info">
+            <div class="notify-icon">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <img
+              src="https://ui-avatars.com/api/?name=Manager&background=random"
+              alt="Admin"
+            />
+            <span>Quản lý: <b>Minh Hoàng</b></span>
+          </div>
+        </header>
+
+        <div class="management-toolbar">
+          <div class="toolbar-left">
+            <select class="filter-select">
+              <option>Tất cả danh mục</option>
+              <option>Món chính</option>
+              <option>Khai vị</option>
+              <option>Đồ uống</option>
+            </select>
+            <select class="filter-select">
+              <option>Tất cả trạng thái</option>
+              <option>Đang bán</option>
+              <option>Hết hàng</option>
+            </select>
+          </div>
+          <button
+            class="btn btn-primary"
+            onclick="document.getElementById('addDishModal').classList.add('show')"
+          >
+            <i class="fa-solid fa-plus"></i> Thêm món mới
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Món ăn</th>
+                <th>Danh mục</th>
+                <th>Giá bán</th>
+                <th>Đơn vị</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://monngonmoingay.com/wp-content/uploads/2024/06/pho-tai-lan.jpg"
+                      class="dish-thumb"
+                      alt="Img"
+                    />
+                    <div class="dish-text">
+                      <h4>Phở Bò Tái Nạm</h4>
+                      <span>#M001</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="status-badge bg-blue">Món chính</span></td>
+                <td style="font-weight: bold">55.000 đ</td>
+                <td>Bát</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 5px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    style="
+                      padding: 5px 10px;
+                      background: white;
+                      border: 1px solid var(--danger);
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://cdn.tgdd.vn/2020/11/CookProduct/thumbcn-1200x676-17.jpg"
+                      class="dish-thumb"
+                      alt="Img"
+                    />
+                    <div class="dish-text">
+                      <h4>Cơm Rang Dưa Bò</h4>
+                      <span>#M002</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="status-badge bg-blue">Món chính</span></td>
+                <td style="font-weight: bold">60.000 đ</td>
+                <td>Đĩa</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 5px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    style="
+                      padding: 5px 10px;
+                      background: white;
+                      border: 1px solid var(--danger);
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://f5cafe.com/wp-content/uploads/2020/06/ca_phe_sua_da.jpg"
+                      class="dish-thumb"
+                      alt="Img"
+                    />
+                    <div class="dish-text">
+                      <h4>Cafe Sữa Đá</h4>
+                      <span>#D001</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="status-badge bg-yellow" style="color: #333"
+                    >Đồ uống</span
+                  >
+                </td>
+                <td style="font-weight: bold">25.000 đ</td>
+                <td>Ly</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 5px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    style="
+                      padding: 5px 10px;
+                      background: white;
+                      border: 1px solid var(--danger);
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="dish-info">
+                    <img
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEWTNVRbs68b5IXyjDo87GsPVvgCjP6PGnvzkF8JGKHHfhzANZJgXdZn4zkbcTlqWeco6BC2WY_xJp_Ytu2xz530pEW-54vddEvMBfFww&s=10"
+                      class="dish-thumb"
+                      alt="Img"
+                    />
+                    <div class="dish-text">
+                      <h4 style="color: #888">Bún Chả (Hết mùa)</h4>
+                      <span>#M005</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="status-badge bg-blue">Món chính</span></td>
+                <td style="font-weight: bold; color: #888">45.000 đ</td>
+                <td>Suất</td>
+                <td>
+                  <label class="switch">
+                    <input type="checkbox" /> <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <button class="btn btn-outline" style="padding: 5px 10px">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    style="
+                      padding: 5px 10px;
+                      background: white;
+                      border: 1px solid var(--danger);
+                    "
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page-btn">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="addDishModal">
+      <div class="modal-box">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+          "
+        >
+          <h3>Thêm món mới</h3>
+          <i
+            class="fa-solid fa-xmark"
+            style="cursor: pointer; font-size: 1.2rem"
+            onclick="document.getElementById('addDishModal').classList.remove('show')"
+          ></i>
+        </div>
+        <form>
+          <div class="form-group">
+            <label>Tên món ăn</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Nhập tên món..."
+            />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+            <div class="form-group">
+              <label>Danh mục</label>
+              <select class="form-control">
+                <option>Món chính</option>
+                <option>Khai vị</option>
+                <option>Đồ uống</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Đơn vị tính</label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="VD: Bát, Đĩa"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Giá bán (VNĐ)</label>
+            <input type="number" class="form-control" placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>Ảnh minh họa</label>
+            <input type="file" class="form-control" />
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 10px;
+              margin-top: 20px;
+            "
+          >
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="document.getElementById('addDishModal').classList.remove('show')"
+            >
+              Hủy
+            </button>
+            <button type="button" class="btn btn-primary">Lưu món</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
